@@ -65,6 +65,8 @@ am start-foreground-service -n com.blink.service/.BlinkService
 | `POST /uart/open` `write` `read` `close` | 目标板串口透传 |
 | `POST /service/restart` | 原地重启：断开链路、重新扫描并连回上次设备 |
 | `POST /service/stop` | 停止后台服务（先答复再退出，之后可用上面的命令唤醒） |
+| `POST /devices/scan` `GET /devices` | 手动扫描并列出可连接的 B-Link |
+| `POST /connect` | 连接指定地址（`{"address":"70:19:88:CA:73:7E"}`），并记为下次自动连回的设备 |
 
 `/service/*` 在烧录进行中会返回 `{"ok":false,"error":"busy: 正在烧录"}`。
 
@@ -106,6 +108,8 @@ am start-foreground-service -n com.blink.service/.BlinkService
 | `blink_uart_read` | 续读（不传 `since` 自动接上次，一次 ≤4KB） |
 | `blink_uart_wait` | 等正则匹配到再返回 |
 | `blink_service_restart` | 重启后台服务的连接链路（断开重扫、连回上次设备；不弹界面） |
+| `blink_scan` | 扫描附近的 B-Link，列出名称 / 地址 / 信号 |
+| `blink_connect` | 连接指定地址，并记为以后自动连回的设备 |
 
 ## 限制
 
