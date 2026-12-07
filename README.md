@@ -108,6 +108,7 @@ am start-foreground-service -n com.blink.service/.BlinkService
 | `blink_burn` | 烧固件：`url` 直链或 `file` 本机 .bin（≤252KB），必须 `confirm:true` |
 | `blink_reset` | 单独复位当前目标板（不烧录） |
 | `blink_erase` | 单独整片擦除目标 Flash（破坏性，必须 `confirm:true`，完成后自动复位） |
+| `blink_check_update` | 检查插件本身是否有新版本（只检查不安装，返回更新命令） |
 | `blink_uart_open` | 打开目标板串口桥（默认 115200 8N1，自动静音本机日志） |
 | `blink_uart_write` | 发数据（`newline:true` 补 CRLF，单次 ≤8KB） |
 | `blink_uart_read` | 续读（不传 `since` 自动接上次，一次 ≤4KB） |
