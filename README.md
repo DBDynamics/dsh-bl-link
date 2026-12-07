@@ -63,6 +63,8 @@ am start-foreground-service -n com.blink.service/.BlinkService
 | --- | --- |
 | `GET /status` | 连接 / 目标 / 阶段 / 进度 / 上次结果 |
 | `POST /burn` | 烧录（`confirm:true`，支持 url 或 base64） |
+| `POST /reset` | 单独复位目标板 |
+| `POST /erase` | 单独整片擦除目标 Flash（`confirm:true`） |
 | `POST /uart/open` `write` `read` `close` | 目标板串口透传 |
 | `POST /service/restart` | 原地重启：断开链路、重新扫描并连回上次设备 |
 | `POST /service/stop` | 停止后台服务（先答复再退出，之后可用上面的命令唤醒） |
@@ -104,6 +106,8 @@ am start-foreground-service -n com.blink.service/.BlinkService
 | --- | --- |
 | `blink_status` | 连接/目标/阶段/进度/上次结果，含 `ready` 字段 |
 | `blink_burn` | 烧固件：`url` 直链或 `file` 本机 .bin（≤252KB），必须 `confirm:true` |
+| `blink_reset` | 单独复位当前目标板（不烧录） |
+| `blink_erase` | 单独整片擦除目标 Flash（破坏性，必须 `confirm:true`，完成后自动复位） |
 | `blink_uart_open` | 打开目标板串口桥（默认 115200 8N1，自动静音本机日志） |
 | `blink_uart_write` | 发数据（`newline:true` 补 CRLF，单次 ≤8KB） |
 | `blink_uart_read` | 续读（不传 `since` 自动接上次，一次 ≤4KB） |
